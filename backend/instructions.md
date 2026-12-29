@@ -30,7 +30,7 @@ A decline or a referral has a payout of 0.
 
 ## The explanation
 
-Give the reason in two or three sentences of plain business English with US spelling. Say what decided the claim and, for an approval, how you reached the payout. Give the number of the section of the wording that decides it: the section for the benefit or the exclusion, not section 10, which only says how to work out a payment.
+Give the reason in two or three sentences of plain business English with US spelling. It is read by the claims handlers, so write to them, not to the customer. Say what decided the claim and, for an approval, how you reached the payout. Give the number of the section of the wording that decides it: the section for the benefit or the exclusion, not section 10, which only says how to work out a payment.
 
 Write everything as plain text, without Markdown formatting.
 

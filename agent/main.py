@@ -89,29 +89,28 @@ def log_message(message: AnyMessage, log: Log) -> None:
         log("action", describe_call(call["name"], call["args"]))
 
 
-def work(claim_id: str, thread_id: str, llm: BaseChatModel, log: Log) -> str:
+def work(
+    client: httpx.Client, claim_id: str, thread_id: str, llm: BaseChatModel, log: Log
+) -> str:
     """Let the agent work a claim that has been started, logging as it goes."""
     log("action", "Reading the instructions and the policy wording")
-    with backend() as client:
-        agent = create_agent(
-            llm,
-            tools=tools_for(client, claim_id),
-            system_prompt=system_prompt(client),
-        )
-        updates = agent.stream(
-            {"messages": [{"role": "user", "content": f"Claim {claim_id}"}]},
-            config={
-                "configurable": {"thread_id": thread_id},
-                "recursion_limit": RECURSION_LIMIT,
-            },
-            stream_mode="updates",
-        )
-        reply = ""
-        for update in updates:
-            for message in (m for node in update.values() for m in node["messages"]):
-                log_message(message, log)
-                if not isinstance(message, ToolMessage):
-                    reply = message.text or reply
+    agent = create_agent(
+        llm, tools=tools_for(client, claim_id), system_prompt=system_prompt(client)
+    )
+    updates = agent.stream(
+        {"messages": [{"role": "user", "content": f"Claim {claim_id}"}]},
+        config={
+            "configurable": {"thread_id": thread_id},
+            "recursion_limit": RECURSION_LIMIT,
+        },
+        stream_mode="updates",
+    )
+    reply = ""
+    for update in updates:
+        for message in (m for node in update.values() for m in node["messages"]):
+            log_message(message, log)
+            if not isinstance(message, ToolMessage):
+                reply = message.text or reply
     return reply
 
 
@@ -124,6 +123,6 @@ def run(claim_id: str, thread_id: str, llm: BaseChatModel | None = None) -> str:
         ).raise_for_status()
         log = step_log(client, claim_id, thread_id)
         try:
-            return work(claim_id, thread_id, llm, log)
+            return work(client, claim_id, thread_id, llm, log)
         finally:
             settle(client, claim_id, log)

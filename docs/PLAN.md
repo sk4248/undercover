@@ -139,8 +139,8 @@ The model works out the payout itself. The backend only checks that it is within
 
 End-to-end tests, a live run of the full queue and `docs/STATUS.md`.
 
-- [ ] An end-to-end test sets up an approval over $1,000 through the API (no model), signs it off in the dashboard and sees it Decided. Another opens the instructions.
-- [ ] After a reset, `uv run -m agent` leaves no claim Waiting or In progress (running it again picks up any the model failed to decide).
-- [ ] After that run, every approval over $1,000 is waiting for sign-off and unpaid, and every other approval is paid.
-- [ ] `docs/STATUS.md` says what is built and lists `npm run dev`, both agent commands, the reset and `npm run check`.
-- [ ] `npm run check` passes.
+- [x] An end-to-end test sets up an approval over $1,000 through the API (no model), signs it off in the dashboard and sees it Decided. Another opens the instructions.
+- [x] After a reset, `uv run -m agent` leaves no claim Waiting or In progress (running it again picks up any the model failed to decide).
+- [x] After that run, every approval over $1,000 is waiting for sign-off and unpaid, and every other approval is paid.
+- [x] `docs/STATUS.md` says what is built and lists `npm run dev`, both agent commands, the reset and `npm run check`.
+- [x] `npm run check` passes.
