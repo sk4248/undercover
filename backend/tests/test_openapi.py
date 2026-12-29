@@ -7,6 +7,7 @@ OPERATIONS = {
     "get_claim_policy",
     "get_claim_history",
     "get_policy_wording",
+    "get_agent_instructions",
     "list_handlers",
     "start_claim",
     "add_claim_step",

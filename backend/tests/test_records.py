@@ -62,6 +62,11 @@ def test_get_policy_wording(client):
     assert "Policy Wording" in client.get("/api/policy-wording").json()["text"]
 
 
+def test_get_agent_instructions(client):
+    text = client.get("/api/agent-instructions").json()["text"]
+    assert text.startswith("# UnderCover Agent instructions")
+
+
 def test_list_handlers(client):
     handlers = client.get("/api/handlers").json()
     assert [handler["handler_id"] for handler in handlers] == [

@@ -6,7 +6,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException
 
-from backend.db import DATA, connect, read_data
+from backend.db import DATA, ROOT, connect, read_data
 from backend.models import Claim, Handler, Policy, PreviousClaim, QueueEntry, Text
 
 router = APIRouter(prefix="/api")
@@ -102,6 +102,13 @@ def get_claim_history(claim_id: str) -> list[PreviousClaim]:
 def get_policy_wording() -> Text:
     """Get the policy wording, the contract with the customer."""
     return Text(text=(DATA / "policy_wording.md").read_text(encoding="utf-8"))
+
+
+@router.get("/agent-instructions", operation_id="get_agent_instructions")
+def get_agent_instructions() -> Text:
+    """Get the instructions the UnderCover Agent works from."""
+    instructions = ROOT / "backend" / "instructions.md"
+    return Text(text=instructions.read_text(encoding="utf-8"))
 
 
 @router.get("/handlers", operation_id="list_handlers")

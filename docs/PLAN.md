@@ -104,12 +104,12 @@ An approval needs a payout above zero and no more than the amount claimed. A dec
 
 The model works out the payout itself. The backend only checks that it is within bounds.
 
-- [ ] Stub-model tests: an approval within the limit ends Decided and paid; one over the limit ends Waiting for sign-off with no payment although the stub tries to pay; a skipped payment is made by the entry point.
-- [ ] Stub-model tests: a run with no decision, and a run where the model fails, both leave the claim Waiting.
-- [ ] Tests of the command line: all claims, one claim, and a claim that is not waiting.
-- [ ] Live: `uv run -m agent CLM-1001` prints its steps and records a decision, a reason and a policy section.
-- [ ] Live: `uv run -m agent CLM-1003` records a decision. If it approves more than $1,000, the claim is Waiting for sign-off and unpaid.
-- [ ] `GET /api/claims/CLM-1001/steps` lists the steps in order.
+- [x] Stub-model tests: an approval within the limit ends Decided and paid; one over the limit ends Waiting for sign-off with no payment although the stub tries to pay; a skipped payment is made by the entry point.
+- [x] Stub-model tests: a run with no decision, and a run where the model fails, both leave the claim Waiting.
+- [x] Tests of the command line: all claims, one claim, and a claim that is not waiting.
+- [x] Live: `uv run -m agent CLM-1001` prints its steps and records a decision, a reason and a policy section.
+- [x] Live: `uv run -m agent CLM-1003` records a decision. If it approves more than $1,000, the claim is Waiting for sign-off and unpaid.
+- [x] `GET /api/claims/CLM-1001/steps` lists the steps in order.
 
 ## Phase 4: Dashboard: the queue and a claim
 
