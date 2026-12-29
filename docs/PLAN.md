@@ -130,10 +130,10 @@ The model works out the payout itself. The backend only checks that it is within
 - On a claim waiting for sign-off: the payout, a list of handlers who can approve it, and "Sign off and pay".
 - An instructions page, read only.
 
-- [ ] In the browser, signing off moves the claim to Decided and shows the amount paid and the handler's name.
-- [ ] No other claim shows the sign-off control.
-- [ ] The instructions page shows the text the API returns, with no editing.
-- [ ] vitest tests cover sign-off and the instructions page.
+- [x] In the browser, signing off moves the claim to Decided and shows the amount paid and the handler's name.
+- [x] No other claim shows the sign-off control.
+- [x] The instructions page shows the text the API returns, with no editing.
+- [x] vitest tests cover sign-off and the instructions page.
 
 ## Phase 6: The whole pilot
 

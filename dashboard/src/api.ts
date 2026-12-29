@@ -49,6 +49,12 @@ export interface Policy {
   travelers: string[];
 }
 
+export interface Handler {
+  handler_id: string;
+  name: string;
+  can_approve_over_limit: boolean;
+}
+
 export interface Step {
   step_id: number;
   kind: "action" | "result" | "message";
@@ -76,3 +82,22 @@ export const fetchSteps = (id: string) =>
 
 export const fetchWording = () =>
   getJson("/api/policy-wording") as Promise<{ text: string }>;
+
+export const fetchHandlers = () =>
+  getJson("/api/handlers") as Promise<Handler[]>;
+
+export const fetchInstructions = () =>
+  getJson("/api/agent-instructions") as Promise<{ text: string }>;
+
+/** Sign off a claim's payout as a handler, or throw the backend's reason. */
+export async function signOff(id: string, handlerId: string) {
+  const response = await fetch(`/api/claims/${id}/sign-off`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ handler_id: handlerId }),
+  });
+  if (!response.ok) {
+    const { detail } = (await response.json()) as { detail: string };
+    throw new Error(detail);
+  }
+}

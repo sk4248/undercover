@@ -1,7 +1,7 @@
 // A stand-in backend and sample records for the unit tests.
 
 import { vi } from "vitest";
-import type { Claim, Policy, QueueEntry, Step } from "./api";
+import type { Claim, Handler, Policy, QueueEntry, Step } from "./api";
 
 export const CLAIM_PATH = "/api/claims/CLM-1001";
 
@@ -71,6 +71,15 @@ const policy: Policy = {
   travelers: ["Maya Patel"],
 };
 
+const handlers: Handler[] = [
+  {
+    handler_id: "HND-01",
+    name: "Dana Whitfield",
+    can_approve_over_limit: true,
+  },
+  { handler_id: "HND-09", name: "Trainee", can_approve_over_limit: false },
+];
+
 const steps: Step[] = [
   {
     step_id: 1,
@@ -86,16 +95,18 @@ export const claim = (changes: Partial<Claim> = {}) => ({
   [`${CLAIM_PATH}/policy`]: policy,
   [`${CLAIM_PATH}/steps`]: steps,
   "/api/policy-wording": { text: "## 3. Trip Delay\n" },
+  "/api/handlers": handlers,
 });
 
 /** Replace fetch with one that answers from `answers`, or with a 404. */
 export function stubBackend(answers: Record<string, unknown>) {
-  const fetch = vi.fn((path: string) =>
-    Promise.resolve(
-      answers[path] === undefined
-        ? new Response("", { status: 404 })
-        : new Response(JSON.stringify(answers[path])),
-    ),
+  const fetch = vi.fn<(path: string, init?: RequestInit) => Promise<Response>>(
+    (path) =>
+      Promise.resolve(
+        answers[path] === undefined
+          ? new Response("", { status: 404 })
+          : new Response(JSON.stringify(answers[path])),
+      ),
   );
   vi.stubGlobal("fetch", fetch);
   return fetch;

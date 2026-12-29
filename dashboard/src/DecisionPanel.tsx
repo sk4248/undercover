@@ -1,5 +1,6 @@
 import type { Claim } from "./api";
 import { DECISION_LABELS, money, sectionTitle } from "./format";
+import { SignOff } from "./SignOff";
 
 function paymentLine(claim: Claim) {
   if (claim.payment) return `Paid ${money(claim.payment.amount)}`;
@@ -32,7 +33,7 @@ export function DecisionPanel({
   claim: Claim;
   wording: string;
 }>) {
-  const { decision, sign_off: signOff } = claim;
+  const { decision, sign_off: signedOff } = claim;
   if (!decision) return <NoDecision claim={claim} />;
 
   const title = sectionTitle(wording, decision.policy_section);
@@ -51,7 +52,10 @@ export function DecisionPanel({
         {title && `: ${title}`}
       </p>
       <p className="payment">{paymentLine(claim)}</p>
-      {signOff && <p>Signed off by {signOff.handler_name}</p>}
+      {signedOff && <p>Signed off by {signedOff.handler_name}</p>}
+      {claim.status === "waiting_for_sign_off" && (
+        <SignOff claimId={claim.claim_id} payout={decision.payout} />
+      )}
     </section>
   );
 }

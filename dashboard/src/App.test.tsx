@@ -1,4 +1,10 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { claim, CLAIM_PATH, queue, stubBackend } from "./testing";
@@ -111,6 +117,90 @@ describe("a claim", () => {
   it("says when the claim cannot be loaded", async () => {
     stubBackend({ [CLAIM_PATH]: undefined });
     open();
+
+    expect(await screen.findByRole("alert")).toBeDefined();
+  });
+});
+
+describe("sign-off", () => {
+  const waiting = claim({
+    status: "waiting_for_sign_off",
+    payment: null,
+  });
+
+  const signAsDana = async () => {
+    window.location.hash = "#/claims/CLM-1001";
+    render(<App />);
+    await screen.findByRole("option", { name: "Dana Whitfield" });
+    fireEvent.change(screen.getByLabelText("Signing off as"), {
+      target: { value: "HND-01" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Sign off and pay $420.00" }),
+    );
+  };
+
+  it("sends the handler who signs off", async () => {
+    const fetch = stubBackend({ ...waiting, [`${CLAIM_PATH}/sign-off`]: {} });
+    await signAsDana();
+
+    await waitFor(() => {
+      expect(fetch).toHaveBeenCalledWith(
+        `${CLAIM_PATH}/sign-off`,
+        expect.objectContaining({ body: '{"handler_id":"HND-01"}' }),
+      );
+    });
+    expect(screen.queryByRole("option", { name: "Trainee" })).toBeNull();
+    expect(screen.getByRole("button")).toHaveProperty("disabled", true);
+  });
+
+  it("says why when the backend refuses", async () => {
+    const fetch = stubBackend(waiting);
+    const answer = fetch.getMockImplementation();
+    fetch.mockImplementation((path, init) =>
+      init?.method === "POST"
+        ? Promise.resolve(
+            Response.json(
+              { detail: "The claim is not waiting for sign-off" },
+              { status: 409 },
+            ),
+          )
+        : (answer?.(path, init) ?? Promise.reject(new Error(path))),
+    );
+    await signAsDana();
+
+    expect(
+      await screen.findByText(
+        "Not signed off. The claim is not waiting for sign-off",
+      ),
+    ).toBeDefined();
+  });
+
+  it("is only offered on a claim waiting for it", async () => {
+    stubBackend(claim());
+    window.location.hash = "#/claims/CLM-1001";
+    render(<App />);
+    await screen.findByText("Paid $420.00");
+
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("the agent's instructions", () => {
+  it("are shown as they are, with nothing to edit", async () => {
+    stubBackend({ "/api/agent-instructions": { text: "Decide by it." } });
+    window.location.hash = "#/instructions";
+    render(<App />);
+
+    expect(await screen.findByText("Decide by it.")).toBeDefined();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("say when they cannot be loaded", async () => {
+    stubBackend({});
+    window.location.hash = "#/instructions";
+    render(<App />);
 
     expect(await screen.findByRole("alert")).toBeDefined();
   });
