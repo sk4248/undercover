@@ -1,10 +1,64 @@
 """The shapes the API takes and returns."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel
+from pydantic import AfterValidator, BaseModel, Field
 
 Status = Literal["waiting", "in_progress", "waiting_for_sign_off", "decided"]
+DecisionKind = Literal["approve", "decline", "refer"]
+StepKind = Literal["action", "result", "message"]
+
+
+def to_cents(amount: float) -> float:
+    return round(amount, 2)
+
+
+Money = Annotated[float, Field(ge=0, allow_inf_nan=False), AfterValidator(to_cents)]
+Required = Annotated[str, Field(min_length=1)]
+
+
+class Start(BaseModel):
+    thread_id: Required
+
+
+class NewStep(BaseModel):
+    thread_id: Required
+    kind: StepKind
+    text: Required
+
+
+class NewDecision(BaseModel):
+    decision: DecisionKind
+    payout: Money
+    reason: Required
+    policy_section: Annotated[int, Field(ge=1, le=12)]
+
+
+class NewPayment(BaseModel):
+    amount: Money
+
+
+class NewSignOff(BaseModel):
+    handler_id: Required
+
+
+class Step(NewStep):
+    created_at: str
+
+
+class Decision(NewDecision):
+    decided_at: str
+
+
+class Payment(BaseModel):
+    amount: float
+    paid_at: str
+
+
+class SignOff(BaseModel):
+    handler_id: str
+    handler_name: str
+    signed_at: str
 
 
 class Item(BaseModel):
@@ -19,7 +73,7 @@ class Document(BaseModel):
     content: str
 
 
-class QueueEntry(BaseModel):
+class ClaimSummary(BaseModel):
     claim_id: str
     customer_name: str
     claim_type: str
@@ -28,7 +82,11 @@ class QueueEntry(BaseModel):
     status: Status
 
 
-class Claim(QueueEntry):
+class QueueEntry(ClaimSummary):
+    decision: DecisionKind | None
+
+
+class Claim(ClaimSummary):
     policy_id: str
     customer_id: str
     submitted_on: str
@@ -37,6 +95,9 @@ class Claim(QueueEntry):
     story: str
     items: list[Item]
     documents: list[Document]
+    decision: Decision | None
+    sign_off: SignOff | None
+    payment: Payment | None
 
 
 class Trip(BaseModel):

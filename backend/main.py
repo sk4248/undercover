@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from backend import db, records
+from backend import db, records, work
 
 
 @asynccontextmanager
@@ -17,6 +17,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="UnderCover", lifespan=lifespan)
 app.include_router(records.router)
+app.include_router(work.router)
 
 
 @app.get("/api/health", operation_id="health")

@@ -8,6 +8,13 @@ OPERATIONS = {
     "get_claim_history",
     "get_policy_wording",
     "list_handlers",
+    "start_claim",
+    "add_claim_step",
+    "list_claim_steps",
+    "record_decision",
+    "pay_claim",
+    "finish_claim",
+    "sign_off_claim",
 }
 
 

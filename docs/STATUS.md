@@ -1,10 +1,11 @@
 # Status
 
-Building the pilot from `docs/PLAN.md`. Phase 1 of 6 is done.
+Building the pilot from `docs/PLAN.md`. Phases 1 and 2 of 6 are done.
 
 ## Built
 
 - `backend/`: SQLite seeded from `data/`, with operations to read the queue, a claim, its policy and claim history, the policy wording and the handlers
+- `backend/`: operations to work a claim (start, steps, decision, payment, finish) and to sign it off, with the payment rules in `backend/payments.py`
 - `agent/` and `dashboard/`: still the hello-world skeleton
 
 ## Running it

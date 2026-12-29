@@ -91,10 +91,10 @@ The rules that protect money, built and tested before any model can call them.
 
 An approval needs a payout above zero and no more than the amount claimed. A decline or referral needs a payout of zero. The policy section is a number from 1 to 12.
 
-- [ ] Tests cover each refusal: paying with no decision, paying a declined or referred claim, a different amount, a second payment, over $1,000 without sign-off, a second decision, an unknown handler, and signing off a claim that is not waiting for it.
-- [ ] Tests show $1,000.00 pays without sign-off and $1,000.01 is refused.
-- [ ] Invalid payouts and policy sections return 422.
-- [ ] By API on CLM-1003: start, approve $3,750, pay (409, needs sign-off), finish (Waiting for sign-off), sign off as HND-01 (Decided, paid $3,750). Then reset.
+- [x] Tests cover each refusal: paying with no decision, paying a declined or referred claim, a different amount, a second payment, over $1,000 without sign-off, a second decision, an unknown handler, and signing off a claim that is not waiting for it.
+- [x] Tests show $1,000.00 pays without sign-off and $1,000.01 is refused.
+- [x] Invalid payouts and policy sections return 422.
+- [x] By API on CLM-1003: start, approve $3,750, pay (409, needs sign-off), finish (Waiting for sign-off), sign off as HND-01 (Decided, paid $3,750). Then reset.
 
 ## Phase 3: The agent
 
