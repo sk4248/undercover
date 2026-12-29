@@ -2,11 +2,17 @@
 
 import json
 from collections.abc import Callable
+from datetime import date
 from typing import Any
 
 
 def money(amount: object) -> str:
     return f"${amount:,.2f}" if isinstance(amount, int | float) else str(amount)
+
+
+def day(iso: str) -> str:
+    on = date.fromisoformat(iso)
+    return f"{on:%b} {on.day}, {on.year}"
 
 
 def describe_call(name: str, args: dict[str, Any]) -> str:
@@ -40,7 +46,7 @@ def summarize_policy(policy: dict[str, Any]) -> str:
     trip = policy["trip"]
     return (
         f"{policy['plan']['name']}, trip to {trip['destination']}, "
-        f"{trip['departs_on']} to {trip['returns_on']}"
+        f"{day(trip['departs_on'])} to {day(trip['returns_on'])}"
     )
 
 

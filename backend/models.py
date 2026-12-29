@@ -43,6 +43,7 @@ class NewSignOff(BaseModel):
 
 
 class Step(NewStep):
+    step_id: int
     created_at: str
 
 

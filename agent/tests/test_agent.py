@@ -75,7 +75,7 @@ def test_approval_within_the_limit_is_paid(client):
         "Flight home canceled by the airline, rebooked the next morning. "
         "$420.00 claimed, 4 documents",
         "Reading the policy",
-        "UnderCover Premium, trip to Rome, Italy, 2026-06-10 to 2026-06-18",
+        "UnderCover Premium, trip to Rome, Italy, Jun 10, 2026 to Jun 18, 2026",
         "Reading the claim history",
         "Earlier claims: 1",
         "Recording the decision: approve, payout $420.00",

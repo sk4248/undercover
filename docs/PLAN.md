@@ -118,12 +118,12 @@ The model works out the payout itself. The backend only checks that it is within
 - The look from `docs/BRAND.md`, light and dark. The states are Sea Green, Marigold, Coral and Cerulean, in queue order.
 - The hello-world end-to-end test becomes a queue test, running on its own ports and database so it never touches yours.
 
-- [ ] `npm run check:ts` passes, with vitest tests of both pages.
-- [ ] In the browser (Playwright MCP), the queue shows 25 claims, with money such as $1,150.00.
-- [ ] The CLM-1001 page shows everything listed above.
-- [ ] With the CLM-1002 page open, `uv run -m agent CLM-1002` shows In progress and new steps without a reload.
-- [ ] Screenshots in light and dark mode follow the brand.
-- [ ] `npm run e2e` passes while `npm run dev` is running, and leaves its database unchanged.
+- [x] `npm run check:ts` passes, with vitest tests of both pages.
+- [x] In the browser (Playwright MCP), the queue shows 25 claims, with money such as $1,150.00.
+- [x] The CLM-1001 page shows everything listed above.
+- [x] With the CLM-1002 page open, `uv run -m agent CLM-1002` shows In progress and new steps without a reload.
+- [x] Screenshots in light and dark mode follow the brand.
+- [x] `npm run e2e` passes while `npm run dev` is running, and leaves its database unchanged.
 
 ## Phase 5: Dashboard: sign-off and instructions
 

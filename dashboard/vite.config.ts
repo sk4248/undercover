@@ -3,7 +3,8 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
-  server: { proxy: { "/api": "http://127.0.0.1:8000" } },
+  // The end-to-end tests set API_URL to reach their own backend.
+  server: { proxy: { "/api": process.env.API_URL ?? "http://127.0.0.1:8000" } },
   test: {
     environment: "jsdom",
     coverage: {

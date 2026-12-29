@@ -28,13 +28,15 @@ def set_status(db: sqlite3.Connection, claim_id: str, status: Status) -> None:
 
 
 def add_step(db: sqlite3.Connection, claim_id: str, step: NewStep) -> Step:
-    saved = Step(**step.model_dump(), created_at=now())
-    db.execute(
+    created_at = now()
+    inserted = db.execute(
         "INSERT INTO steps (claim_id, thread_id, kind, text, created_at) "
         "VALUES (?, ?, ?, ?, ?)",
-        (claim_id, saved.thread_id, saved.kind, saved.text, saved.created_at),
+        (claim_id, step.thread_id, step.kind, step.text, created_at),
     )
-    return saved
+    return Step(
+        **step.model_dump(), step_id=inserted.lastrowid or 0, created_at=created_at
+    )
 
 
 @router.post("/start", operation_id="start_claim")
