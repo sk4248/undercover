@@ -67,13 +67,13 @@ The backend seeds SQLite from `data/` on first start, and `uv run -m backend.res
 
 The queue is in the order of `data/claims.json`. The database path comes from `UNDERCOVER_DB`, so tests use their own.
 
-- [ ] `uv run pytest -q` passes, with a test of each operation and a 404 for an unknown claim id.
-- [ ] `uv run -m backend.reset` reports 25 claims, 50 policies and 49 customers.
-- [ ] `GET /api/claims` returns 25 claims, CLM-1001 first, all Waiting.
-- [ ] `GET /api/claims/CLM-1002/history` returns two earlier claims and no contact details or date of birth.
-- [ ] `GET /api/claims/CLM-1009/policy` returns the Premium limits and the Electronics Plus limit of $1,200.
-- [ ] A test of `/openapi.json` shows every operation has an `operationId` and a one-line description, and no input is optional.
-- [ ] `grep -rn evals backend agent dashboard/src` finds nothing.
+- [x] `uv run pytest -q` passes, with a test of each operation and a 404 for an unknown claim id.
+- [x] `uv run -m backend.reset` reports 25 claims, 50 policies and 49 customers.
+- [x] `GET /api/claims` returns 25 claims, CLM-1001 first, all Waiting.
+- [x] `GET /api/claims/CLM-1002/history` returns two earlier claims and no contact details or date of birth.
+- [x] `GET /api/claims/CLM-1009/policy` returns the Premium limits and the Electronics Plus limit of $1,200.
+- [x] A test of `/openapi.json` shows every operation has an `operationId` and a one-line description, and no input is optional.
+- [x] `grep -rn evals backend agent dashboard/src` finds nothing.
 
 ## Phase 2: Decisions and payments
 
